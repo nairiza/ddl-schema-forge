@@ -1,0 +1,96 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DDL Schema Forge</title>
+  <link rel="stylesheet" href="./src/styles.css" />
+</head>
+<body>
+  <div class="bg-orb bg-orb-left" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-right" aria-hidden="true"></div>
+
+  <header class="topbar glass">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">DF</div>
+      <div>
+        <h1>DDL Schema Forge</h1>
+        <p class="subtitle">Validador defensivo de esquemas SQL y mapa de relaciones</p>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <label class="sr-only" for="preset-select">Plantilla SQL</label>
+      <select id="preset-select" class="control-select">
+        <option value="">Cargar plantilla...</option>
+        <option value="clinic">Clinica (SQLite)</option>
+        <option value="ecommerce">E-Commerce (SQL Server)</option>
+        <option value="broken">Esquema con errores (Demo)</option>
+      </select>
+      <button id="btn-analyze" class="btn btn-primary" type="button">Analizar</button>
+      <button id="btn-export-md" class="btn btn-ghost" type="button">Exportar MD</button>
+      <button id="btn-export-json" class="btn btn-ghost" type="button">Exportar JSON</button>
+      <button id="btn-clear" class="btn btn-ghost" type="button">Limpiar</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="panel glass editor-panel" aria-label="Editor SQL DDL">
+      <div class="panel-header">
+        <h2>Editor SQL (CREATE TABLE)</h2>
+        <span id="status-badge" class="badge badge-neutral">En espera</span>
+      </div>
+      <textarea
+        id="ddl-input"
+        class="ddl-textarea"
+        spellcheck="false"
+        placeholder="Pega aqui tus sentencias CREATE TABLE..."
+      ></textarea>
+      <div class="metrics-bar">
+        <div class="metric">
+          <span class="metric-label">Tablas</span>
+          <strong id="metric-tables">0</strong>
+        </div>
+        <div class="metric">
+          <span class="metric-label">Relaciones</span>
+          <strong id="metric-relations">0</strong>
+        </div>
+        <div class="metric">
+          <span class="metric-label">Errores</span>
+          <strong id="metric-errors">0</strong>
+        </div>
+        <div class="metric">
+          <span class="metric-label">Alertas</span>
+          <strong id="metric-warnings">0</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel glass visual-panel" aria-label="Visualizador de relaciones">
+      <div class="panel-header">
+        <h2>Mapa de Relaciones</h2>
+        <span id="layout-info" class="meta-text">0 nodos activos</span>
+      </div>
+      <div id="canvas-stage" class="canvas-stage">
+        <svg id="relations-svg" class="relations-svg" aria-hidden="true"></svg>
+        <div id="tables-layer" class="tables-layer"></div>
+        <div id="empty-state" class="empty-state">
+          <p>Ingresa sentencias <code>CREATE TABLE</code> o carga una plantilla para generar el diagrama.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel glass diagnostics-panel" aria-label="Panel de diagnostico">
+      <div class="panel-header">
+        <h2>Diagnostico del Esquema</h2>
+        <span id="diag-summary" class="meta-text">Sin analisis ejecutado</span>
+      </div>
+      <ul id="diagnostics-list" class="diagnostics-list">
+        <li class="diag-item diag-info">Listo para validar sintaxis, claves primarias, foraneas y tipos.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
